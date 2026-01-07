@@ -1,0 +1,9 @@
+[project]
+name = "todo-app"
+version = "0.1.0"
+description = "A simple in-memory todo list application"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    { name = "Developer", email = "developer@example.com" }
+]
