@@ -10,12 +10,12 @@ def test_full_workflow():
     """Test the complete workflow of the todo application."""
     # Create a task manager
     tm = TaskManager()
-    
+
     # Test adding tasks
     print("Testing adding tasks...")
     task1 = tm.add_task("First Task", "Description for first task")
     task2 = tm.add_task("Second Task", "Description for second task")
-    
+
     # Verify tasks were added with correct IDs
     assert task1.id == 1
     assert task2.id == 2

@@ -10,13 +10,13 @@ def test_new_features():
     """Test the new organization features of the todo application."""
     # Create a task manager
     tm = TaskManager()
-    
+
     # Test adding tasks with priority and tags
     print("Testing adding tasks with priority and tags...")
     task1 = tm.add_task("First Task", "Description for first task", priority="high", tags=["work", "important"])
     task2 = tm.add_task("Second Task", "Description for second task", priority="low", tags=["personal"])
     task3 = tm.add_task("Third Task", "Description for third task", priority="medium", tags=["work"])
-    
+
     # Verify tasks were added with correct properties
     assert task1.priority == "high"
     assert set(task1.tags) == {"work", "important"}

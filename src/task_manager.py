@@ -72,16 +72,16 @@ class TaskManager:
         self.next_id += 1
 
         return task
-    
+
     def list_tasks(self) -> List[Task]:
         """
         Return all tasks in the collection.
-        
+
         Returns:
             List[Task]: A list of all Task objects
         """
         return self.tasks.copy()  # Return a copy to prevent external modification
-    
+
     def update_task(self, task_id: int, title: Optional[str] = None, description: Optional[str] = None,
                    priority: Optional[str] = None, tags: Optional[List[str]] = None,
                    due_datetime: Optional[datetime] = None, recurrence: Optional[str] = None) -> Optional[Task]:
@@ -126,7 +126,7 @@ class TaskManager:
             task.recurrence = recurrence
 
         return task
-    
+
     def toggle_task(self, task_id: int) -> Optional[Task]:
         """
         Change the completion status of a task.
@@ -151,28 +151,28 @@ class TaskManager:
             self.auto_reschedule_task(task)
 
         return task
-    
+
     def delete_task(self, task_id: int) -> bool:
         """
         Remove a task from the collection.
-        
+
         Args:
             task_id (int): The ID of the task to delete
-            
+
         Returns:
             bool: True if the task was found and deleted, False otherwise
         """
         # Find the task with the given ID
         task = self._find_task_by_id(task_id)
-        
+
         if task is None:
             return False
-        
+
         # Remove the task from the collection
         self.tasks.remove(task)
-        
+
         return True
-    
+
     def _find_task_by_id(self, task_id: int) -> Optional[Task]:
         """
         Find a task by its ID.
